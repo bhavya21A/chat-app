@@ -1,0 +1,478 @@
+/* -------- Global Layout -------- */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* -------- Sidebar -------- */
+
+.sidebar {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.sidebar h3 {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.user-list,
+.group-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* User Item */
+
+.user-item,
+.group-item {
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  background: #f3f3f3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.2s;
+}
+
+.user-item:hover,
+.group-item:hover {
+  background: #e8e8e8;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #3c82ff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.user-name,
+.group-name {
+  font-size: 15px;
+}
+
+/* Recent Chats */
+
+.recent-chats {
+  margin-top: 10px;
+}
+
+.recent-item {
+  padding: 12px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: 0.2s;
+}
+
+.recent-item:hover {
+  background: #e8e8e8;
+}
+
+.recent-name {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.recent-last {
+  font-size: 12px;
+  color: #777;
+}
+
+.recent-empty {
+  font-size: 13px;
+  color: #777;
+  margin-top: 5px;
+}
+
+/* -------- Chat Section -------- */
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+}
+
+.chat-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 20px;
+}
+
+.chat-header {
+  padding: 20px;
+  background: #3c82ff;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* -------- Messages -------- */
+
+.messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  max-width: 65%;
+  padding: 12px;
+  border-radius: 12px;
+  position: relative;
+}
+
+.msg-me {
+  background: #d0f7d3;
+  align-self: flex-end;
+}
+
+.msg-them {
+  background: #e9e9e9;
+  align-self: flex-start;
+}
+
+.msg-sender {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.msg-text {
+  font-size: 15px;
+}
+
+.msg-time {
+  font-size: 11px;
+  opacity: 0.7;
+  text-align: right;
+  margin-top: 6px;
+}
+
+/* -------- Typing Indicator -------- */
+
+.typing-indicator {
+  padding: 6px 15px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #666;
+}
+
+.dot-flash {
+  display: flex;
+  margin-left: 6px;
+}
+
+.dot-flash div {
+  width: 6px;
+  height: 6px;
+  background: #666;
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: blink 1s infinite;
+}
+
+.dot-flash div:nth-child(2) { animation-delay: 0.2s; }
+.dot-flash div:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* -------- Composer -------- */
+
+.composer {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background: #ffffff;
+}
+
+.composer input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.composer button {
+  padding: 12px 18px;
+  border: none;
+  background: #3c82ff;
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.composer button:hover {
+  background: #0860ff;
+}
+
+/* -------- Login Page Styling -------- */
+
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: background 0.3s ease;
+}
+
+.login-card {
+  width: 360px;
+  padding: 30px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeInUp 0.7s ease forwards;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.login-card .title {
+  font-size: 28px;
+  margin: 0;
+}
+
+.login-card .subtitle {
+  margin: 8px 0 20px;
+  color: var(--subtext);
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 15px;
+  font-size: 16px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #4caf50;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #3f9644;
+}
+
+/* Fade animation */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode auto */
+:root {
+  --bg: #f5f5f5;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --subtext: #666;
+  --border: #ccc;
+  --input-bg: #fff;
+  --text: #222;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --card-bg: rgba(40, 40, 40, 0.65);
+    --subtext: #aaa;
+    --border: #555;
+    --input-bg: #1e1e1e;
+    --text: #eee;
+  }
+
+  .login-card {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  }
+}
+
+
+
+/* -------- Group List -------- */
+
+.group-item {
+  padding: 10px;
+  background: #f3f3f3;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.group-item:hover {
+  background: #e8e8e8;
+}
+/* Force login page to center properly */
+.app-container > .login-wrapper {
+  width: 100%;
+}
+/* -------- Profile Header (Username + Avatar at top) -------- */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f3f3f3;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.profile-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.profile-name {
+  font-size: 17px;
+  font-weight: bold;
+  color: #333;
+}
+/* -------- Create Group Button (RESTORED STYLE) -------- */
+
+.create-group-btn {
+  width: 100%;
+  padding: 10px;
+  background: #3c82ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  transition: 0.2s ease;
+}
+
+.create-group-btn:hover {
+  background: #0860ff;
+}
+/* -------- Group Creation Box (Custom Styled) -------- */
+
+.group-create-box {
+  background: #eef3ff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #d0dcff;
+  animation: fadeIn 0.25s ease;
+}
+
+.group-create-box h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.group-create-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px !important;
+  border: 1px solid #b9c6ff !important;
+  background: #fff;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.group-create-box input:focus {
+  border-color: #3c82ff !important;
+  box-shadow: 0 0 4px rgba(60, 130, 255, 0.4);
+}
+
+/* Buttons inside Create Group box */
+.create-btn,
+.cancel-btn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.create-btn {
+  background: #4caf50;
+  color: white;
+  margin-right: 8px;
+}
+
+.create-btn:hover {
+  background: #3f9644;
+}
+
+.cancel-btn {
+  background: #999;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #777;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
